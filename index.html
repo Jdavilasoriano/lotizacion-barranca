@@ -124,7 +124,6 @@ body.entranceOnly #backB10,body.facadeOnly #backB10{display:block;position:fixed
   <div class="shead">Lotes del condominio<button id="shClose" aria-label="Cerrar lista">Cerrar</button></div>
   <div class="in">
     <figure class="ref"><img id="refimg" alt="Ingreso al condominio al atardecer: portón abierto, muro blanco con luces y casas blancas con pérgolas de madera"><figcaption>Ingreso · imagen referencial<button id="goIn">Ver en 3D</button></figcaption></figure>
-    <button id="seeVendor" style="width:100%;padding:10px 12px;margin:2px 0 10px;background:#ffcf47;color:#322508;border-radius:10px;font-weight:700">Ver heladero</button>
     <section id="detail"><p class="hint">Toca un lote en la maqueta o en la lista para ver su área, perímetro y estado.</p></section>
     <div class="legend"><span style="--c:var(--disp)">Disponible</span><span style="--c:var(--res)">Reservado</span><span style="--c:var(--vend)">Vendido</span></div>
     <div id="list"></div>
@@ -1864,7 +1863,7 @@ function followRider(dt){
   const blend=1-Math.exp(-dt*9);
   cam.position.lerp(riderEye,blend);ctl.target.lerp(riderAim,blend);
 }
-$('#seeVendor').onclick=()=>{
+const seeVendor=()=>{
   if(!pplOn)$('#tPpl').click();
   fly=null;ctl.autoRotate=rot=false;press('#tRot',false);
   BD.classList.remove('sheet');BD.classList.add('entranceOnly');syncBar();size();
