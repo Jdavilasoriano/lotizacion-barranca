@@ -1,0 +1,5 @@
+# Solo se publica la página web (index.html ya trae las imágenes incrustadas)
+*
+!.gitignore
+!index.html
+!README.md
