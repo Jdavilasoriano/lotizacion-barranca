@@ -157,7 +157,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .note p{margin:4px 0 0;text-wrap:pretty}
 ::selection{background:var(--hit);color:var(--hit-ink)}
 #ctrl{left:12px;top:84px;padding:5px;display:flex;align-items:center}
-#gView .lbl,#gView .mobonly{display:none}
+#gView .lbl,#gView .mobonly,#gBld .lbl{display:none}
+#ctrl{gap:6px}#gBld{padding-left:6px;border-left:1px solid var(--line)}
 #set{display:none;top:80px;right:12px;width:300px;padding:14px;flex-direction:column;gap:14px;z-index:5;background:var(--solid)}
 body.setOpen #set{display:flex}
 #set .grp{flex-direction:column;align-items:stretch;gap:6px}
@@ -261,7 +262,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
  #ctrl,#set{display:none;left:8px;right:8px;top:auto;width:auto;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 76px);flex-direction:column;align-items:stretch;padding:12px;gap:10px;max-height:calc(100dvh - 160px);overflow-y:auto}
  body[data-pop=view] #ctrl,body[data-pop=show] #set{display:flex}
  body.setOpen #set{display:none}body[data-pop=show].setOpen #set{display:flex}
- #gView .lbl{display:block}
+ #gView .lbl,#gBld .lbl{display:block}
+ #gBld{padding:10px 0 0;border-left:0;border-top:1px solid var(--line)}
+ #gBld .seg2{display:grid;grid-template-columns:1fr 1fr;border:0;padding:0;gap:6px}
+ #gBld button{min-height:60px;padding:8px 12px;border:1px solid var(--line);font-size:15px;white-space:normal;text-align:left;line-height:1.25}
  #ctrl .grp{flex-direction:column;align-items:stretch;gap:8px}
  #gView .seg2{flex-direction:column;border:0;padding:0;gap:6px}
  #gView button{min-height:54px;padding:6px 14px;border:1px solid var(--line);font-size:15px}
@@ -377,6 +381,10 @@ body.entranceOnly #backB10,body.facadeOnly #backB10{display:block;position:fixed
     <button id="vin" class="vw" aria-pressed="false" title="Pararse en el portón de ingreso">Ingreso<small>Parado en el portón, a nivel de calle</small></button>
     <button id="vzona" class="vw" aria-pressed="false" title="Alejarse para ver la playa, el mar y los alrededores">Alrededores<small>La playa, el mar y las avenidas</small></button>
     <button id="vTour" class="mobonly">Recorrido guiado<small>Entrada, manzanas, piscinas y la playa</small></button>
+  </div></div>
+  <div class="grp" id="gBld"><span class="lbl">Lotes</span><div class="seg2" role="group" aria-label="Cómo mostrar los lotes">
+    <button id="bHouse" aria-pressed="true" title="Casas de muestra: una simulación de cómo podría verse cada lote construido">Con casas<small>Simulación de cómo podría verse</small></button>
+    <button id="bLot" aria-pressed="false" title="Solo el terreno de cada lote, sin construcciones">Solo lotes<small>El terreno tal como se vende</small></button>
   </div></div>
 </nav>
 
@@ -2442,7 +2450,9 @@ const fromHash=()=>{const m=location.hash.match(/^#lote-([abc]\d{1,2})$/i),l=m&&
 addEventListener('hashchange',fromHash);setTimeout(fromHash,300);
 setTimeout(()=>{if(!location.hash)toast(isM()?'Arrastra para girar y pellizca para acercar':'Arrastra para girar · rueda para acercar · rueda presionada para avanzar',8000)},900);
 cv.addEventListener('pointerdown',()=>$('#hint').classList.remove('on'),{once:true});
-$('#tBld').onclick=()=>{bldOn=!bldOn;bldGroup.visible=bldOn;press('#tBld',bldOn);paint()};
+$('#tBld').onclick=()=>{bldOn=!bldOn;bldGroup.visible=bldOn;press('#tBld',bldOn);press('#bHouse',bldOn);press('#bLot',!bldOn);paint()};
+$('#bHouse').onclick=()=>{if(!bldOn)$('#tBld').click();if(isM())setPop(null)};
+$('#bLot').onclick=()=>{if(bldOn){$('#tBld').click();toast('Mostrando solo el terreno de cada lote')}if(isM())setPop(null)};
 let pplOn=true;$('#tPpl').onclick=()=>{pplOn=!pplOn;pplGroup.visible=pplOn;press('#tPpl',pplOn)};
 $('#tCar').onclick=()=>{carOn=!carOn;carGroup.forEach(c=>c.visible=carOn);press('#tCar',carOn)};
 $('#tTag').onclick=()=>{const off=tagsEl.classList.toggle('off');press('#tTag',!off)};
