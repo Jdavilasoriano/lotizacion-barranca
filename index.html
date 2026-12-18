@@ -1958,13 +1958,13 @@ setDusk(false);
 /* ---------- Cámara ---------- */
 const V=(p,y)=>new THREE.Vector3(p[0],y,p[1]);
 const VIEWS={
-  v3d:{p:new THREE.Vector3(ctr[0]+70,108,ctr[1]+128),t:new THREE.Vector3(ctr[0]-4,0,ctr[1]-4)},
+  v3d:{p:new THREE.Vector3(ctr[0]+73.6,122,ctr[1]+172),t:new THREE.Vector3(ctr[0]-10,0,ctr[1]+23),m:{p:new THREE.Vector3(ctr[0]-27.2,262.4,ctr[1]+230.2),t:new THREE.Vector3(ctr[0]+5.6,0,ctr[1]+17)}},
   vtop:{p:new THREE.Vector3(ctr[0],245,ctr[1]+.01),t:new THREE.Vector3(ctr[0],0,ctr[1])},
   vin:{p:V(W([CX-.48,104.6]),1.7),t:V(W([CX+2.05,80]),2.38)},
   vzona:{p:new THREE.Vector3(ctr[0]+175,215,ctr[1]+150),t:new THREE.Vector3(ctr[0]-95,0,ctr[1]-5),m:{p:new THREE.Vector3(ctr[0]+120,430,ctr[1]+190),t:new THREE.Vector3(ctr[0]-55,0,ctr[1]-10)}}
 };
 const fitV=v=>{if(innerWidth<=760&&v.m)return{p:v.m.p.clone(),t:v.m.t.clone()};const d=v.p.clone().sub(v.t);if(innerWidth<=760&&d.y<200)d.set(d.x*.75,d.y*1.65,d.z*.75);return{p:v.t.clone().add(d),t:v.t.clone()}};
-cam.position.copy(fitV(VIEWS.v3d).p);ctl.target.copy(VIEWS.v3d.t);
+{const v0=fitV(VIEWS.v3d);cam.position.copy(v0.p);ctl.target.copy(v0.t);}
 let fly=null;
 function flyTo(p,t,ms=1000){fly={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now(),ms:RM?1:ms}}
 const VNAME={v3d:'Aérea 3D',vtop:'Desde arriba',vin:'Ingreso',vzona:'Toda la zona'};
