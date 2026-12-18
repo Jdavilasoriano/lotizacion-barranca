@@ -432,7 +432,7 @@ const DATA={
 // Número de WhatsApp para consultas (código de país + número)
 const WHATSAPP='51944248597';
 // Estados que publica el propietario: disp = disponible, res = reservado, vend = vendido. Los lotes que no figuran salen como «Por confirmar». Ej.: A7:'disp'
-const ESTADOS={};
+const ESTADOS={C3:'vend',C4:'vend',C5:'vend'};
 // Precio por lote tal como lo indique el propietario. Ej.: A7:'US$ 45 000'. Sin precio se muestra «Por consultar».
 const PRECIOS={};
 const ST_NAME={disp:'Disponible',res:'Reservado',vend:'Vendido',conf:'Por confirmar'};
@@ -2173,17 +2173,17 @@ const waLot=l=>waLink(`Hola, me interesa el lote ${l.id} (Manzana ${l.mz}, ${ap(
 const waCmp=ls=>waLink(`Hola, estoy comparando los lotes ${ls.map(l=>l.id).join(', ')} de la Lotización Barranca. ¿Me pueden dar información sobre precios y disponibilidad?\n${lotURL(null)}`);
 function rowHTML(l){const inC=cmp.includes(l),full=!inC&&cmp.length>=3;return`<li class="r"><button class="row${l===sel?' on':''}" data-id="${l.id}" aria-label="Lote ${l.id}, ${l.approx?'aproximadamente ':''}${fmt0(l.area)} metros cuadrados, frente por fondo aproximado ${f1(l.fr)} por ${f1(l.fo)} metros, ${ST_NAME[l.st]}"><b>${l.id}</b><span class="a">${ap(l)}${fmt0(l.area)} m²</span><span class="d">${price(l)||dims(l)}</span><span class="s" data-s="${l.st}">${ST_NAME[l.st]}</span></button><label class="ck" title="${full?'Quita un lote del comparador para añadir este':'Comparar'}"><input type="checkbox" data-c="${l.id}"${inC?' checked':''}${full?' disabled':''} aria-label="Comparar lote ${l.id}"></label></li>`}
 function ui(){
-  const anyDisp=lots.some(l=>l.st=='disp'),allConf=lots.every(l=>l.st=='conf');if(!anyDisp)F.disp=false;
+  const anyDisp=lots.some(l=>l.st=='disp'),allConf=lots.every(l=>l.st=='conf'),nConf=lots.filter(l=>l.st=='conf').length,nVend=lots.filter(l=>l.st=='vend').length;if(!anyDisp)F.disp=false;
   const flt=filtering(),R=results();
   const tot=lots.reduce((s,l)=>s+l.area,0),disp=lots.filter(l=>l.st=='disp').length;
-  $('#stats').innerHTML=`<div><b>${lots.length}</b><span>lotes</span></div><div><b>${fmt0(tot)} m²</b><span>en total</span></div>${allConf?'':`<div><b>${disp}</b><span>disponibles</span></div>`}`;
+  $('#stats').innerHTML=`<div><b>${lots.length}</b><span>lotes</span></div><div><b>${fmt0(tot)} m²</b><span>en total</span></div>${anyDisp?`<div><b>${disp}</b><span>disponibles</span></div>`:nVend?`<div><b>${nVend}</b><span>${nVend==1?'vendido':'vendidos'}</span></div>`:''}`;
   document.querySelectorAll('.mz').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mz||null)==F.mz));
   $('#mzdesc').textContent=F.mz?`Manzana ${F.mz}, ${MZN[F.mz]}.`:'Elige una manzana para verla en la maqueta.';
   $('#aMin').value=F.min;$('#aMax').value=F.max;
   for(const[id,v]of[['nMin',F.min],['nMax',F.max]]){const e=$('#'+id);if(document.activeElement!==e)e.value=v}
   const pc=v=>(v-AMIN)/(AMAX-AMIN)*100;$('#aFill').style.left=pc(F.min)+'%';$('#aFill').style.right=(100-pc(F.max))+'%';
   $('#onlyDisp').checked=F.disp;$('#swDisp').hidden=!anyDisp;
-  $('#stnote').hidden=!allConf;$('#stnote').textContent=allConf?'La disponibilidad de cada lote está por confirmar. Consúltala por WhatsApp desde la ficha del lote.':'';
+  $('#stnote').hidden=!nConf;$('#stnote').textContent=allConf?'La disponibilidad de cada lote está por confirmar. Consúltala por WhatsApp desde la ficha del lote.':nConf?'Los lotes «Por confirmar» se consultan por WhatsApp desde la ficha del lote.':'';
   $('#clear').hidden=!flt;
   const n=nF();$('#fN').textContent=n?' · '+n:'';$('#fBtn').setAttribute('aria-label',n?`Filtros, ${n} activos`:'Filtros');
   $('#resH').textContent=flt?(R.length==1?'1 lote encontrado':R.length+' lotes encontrados'):lots.length+' lotes';
